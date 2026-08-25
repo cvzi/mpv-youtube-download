@@ -392,6 +392,12 @@ local function download(download_type, config_file, overwrite_opts)
         url = mp.get_property("path")
     end
 
+    if url == nil then
+        mp.osd_message("No file/URL loaded", 5)
+        is_downloading = false
+        return
+    end
+
     if url:find("ytdl://") ~= 1 and url:find("https?://") ~= 1
     then
         mp.osd_message("Not a youtube URL: " .. tostring(url), 10)
